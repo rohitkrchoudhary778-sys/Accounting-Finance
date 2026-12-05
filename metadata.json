@@ -1,0 +1,6 @@
+{
+  "name": "LedgerFlow",
+  "description": "Automated vendor, customer, bank, and branch financial ledger reconciliation SaaS for Indian businesses and accounting teams.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

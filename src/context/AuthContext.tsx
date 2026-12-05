@@ -69,7 +69,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const refreshWorkspace = useCallback(async () => {
-    if (!auth.currentUser) {
+    if (!auth?.currentUser) {
       setProfile(null);
       setOrganizations([]);
       setActiveOrgIdState(null);
@@ -99,6 +99,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [activeOrgIdState, loadCompanies, notify]);
 
   useEffect(() => {
+    if (!auth) {
+      setLoading(false);
+      return;
+    }
     const unsub = onAuthStateChanged(auth, async (user) => {
       setFirebaseUser(user);
       if (user) {
@@ -127,6 +131,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   );
 
   const signInWithGoogle = useCallback(async () => {
+    if (!auth) {
+      notify(
+        'Firebase Auth is not configured. Set VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, and VITE_FIREBASE_PROJECT_ID in environment secrets.',
+        'error'
+      );
+      return;
+    }
     setAuthBusy(true);
     try {
       await signInWithPopup(auth, googleAuthProvider);
@@ -142,7 +153,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [notify]);
 
   const signOut = useCallback(async () => {
-    await fbSignOut(auth);
+    if (auth) {
+      await fbSignOut(auth);
+    }
     setProfile(null);
     setOrganizations([]);
     setActiveOrgIdState(null);

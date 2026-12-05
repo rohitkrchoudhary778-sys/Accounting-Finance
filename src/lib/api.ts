@@ -1,7 +1,7 @@
 import { auth } from './firebase';
 
 async function getAuthHeaders(extra: Record<string, string> = {}): Promise<Record<string, string>> {
-  const user = auth.currentUser;
+  const user = auth?.currentUser;
   if (!user) return extra;
   const token = await user.getIdToken();
   return {

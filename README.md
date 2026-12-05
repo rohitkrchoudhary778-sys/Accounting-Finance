@@ -21,7 +21,7 @@ LedgerFlow is a multi-tenant financial reconciliation platform built for Indian 
 ### Prerequisites
 - Node.js 22+
 - PostgreSQL 15+ (or provisioned Google Cloud SQL PostgreSQL)
-- Firebase Auth configuration in `firebase-applet-config.json`
+- Firebase Auth environment variables (`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `FIREBASE_PROJECT_ID`)
 
 ### Commands
 ```bash
